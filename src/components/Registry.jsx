@@ -19,12 +19,12 @@ export default function Registry() {
   const Card = live ? motion.a : motion.div
 
   return (
-    <section id="registry" className="relative snap-start min-h-[calc(100svh-4rem)] flex flex-col justify-center py-[clamp(1rem,4svh,3rem)] md:py-28">
+    <section id="registry" className="relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-[clamp(1rem,4*var(--svh),3rem)] md:py-28">
       <div className="w-full max-w-5xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-[clamp(1rem,3svh,2rem)] md:mb-12">
+        <div className="text-center mb-[clamp(1rem,3*var(--svh),2rem)] md:mb-12">
           <p className="short:hidden text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-500">With Gratitude</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-sea-900 mb-2 sm:mb-4 short:mb-0">Registry</h2>
-          <p className="short:hidden [@media(max-height:600px)_and_(max-width:767px)]:hidden text-sm sm:text-base leading-snug sm:leading-normal text-sea-700/75 max-w-lg mx-auto font-light">
+          <p className="short:hidden max-md:[.screen-max-600_&]:hidden text-sm sm:text-base leading-snug sm:leading-normal text-sea-700/75 max-w-lg mx-auto font-light">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function Registry() {
         </div>
 
         {live && (
-          <div className="mt-[clamp(1rem,3svh,2rem)] md:mt-10 text-center">
+          <div className="mt-[clamp(1rem,3*var(--svh),2rem)] md:mt-10 text-center">
             <a
               href={registry.url}
               target="_blank"

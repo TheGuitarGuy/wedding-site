@@ -6,6 +6,7 @@
   /* Palette as RGB channels (see tailwind.config.js). Dark mode remaps the same names:
      low numbers become deep night blues, high numbers become pale moonlit tints. */
   :root {
+    --svh: 1svh; /* held still on phones, see screenHeight.js */
     --sea-50: 244 251 253;
     --sea-100: 230 246 251;
     --sea-200: 205 237 246;
@@ -233,7 +234,7 @@
 
   /* Hero ocean: rises to ~1/6 of the screen on load, then stays with rolling swells and sailboats (sand at night) */
   .hero-atmosphere {
-    --ocean-height: max(16.7svh, 110px);
+    --ocean-height: max(16.7 * var(--svh), 110px);
     --boat-far: clamp(26px, 3vw, 38px);
     --boat-near: clamp(40px, 4.5vw, 58px);
     --camp-width: min(94vw, 480px);
@@ -244,10 +245,10 @@
      --hero-art is the room kept clear for it (the ocean, or the campfire poking up out of it at night) */
   @media (max-width: 1023px) {
     .hero-atmosphere {
-      --ocean-height: clamp(96px, 25svh, 260px);
-      --boat-far: clamp(34px, 7svh, 64px);
-      --boat-near: clamp(54px, 11.5svh, 104px);
-      --camp-width: min(94vw, 600px, 52svh);
+      --ocean-height: clamp(96px, 25 * var(--svh), 260px);
+      --boat-far: clamp(34px, 7 * var(--svh), 64px);
+      --boat-near: clamp(54px, 11.5 * var(--svh), 104px);
+      --camp-width: min(94vw, 600px, 52 * var(--svh));
       --camp-lift: 0.42; /* clear of the chat bubble */
       --hero-art: var(--ocean-height);
     }

@@ -27,7 +27,7 @@ export default function App() {
       <Nav onRsvp={() => setRsvpOpen(true)} />
       <main>
         {/* Hero mounts as the loader fades so its wave intro plays in view */}
-        {loaded ? <Hero /> : <div className="min-h-[100svh] snap-start" />}
+        {loaded ? <Hero /> : <div className="min-h-[calc(100*var(--svh))] snap-start" />}
         <Details />
         <Gallery />
         <Registry />

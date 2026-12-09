@@ -15,10 +15,11 @@ export default function Hero() {
   return (
     // Below lg the hero is exactly one screen and mostly picture: names and date, a big record, and the
     // ocean/campfire (--hero-art in index.css). Everything else is one swipe down, in Details.jsx.
+    // A phone on its side is too short for all that, so there it gets a minimum height and scrolls.
     <section
       id="home"
-      className="relative snap-start h-[100svh] lg:h-auto lg:min-h-[100svh] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
-        pt-[calc(4rem+clamp(0.5rem,2.5svh,2rem))] pb-[calc(var(--hero-art)+0.5rem)] lg:pt-40 lg:pb-24"
+      className="relative snap-start h-[calc(100*var(--svh))] max-lg:landscape:min-h-[32rem] lg:h-auto lg:min-h-[calc(100*var(--svh))] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
+        pt-[calc(4rem+clamp(0.5rem,2.5*var(--svh),2rem))] pb-[calc(var(--hero-art)+0.5rem)] lg:pt-40 lg:pb-24"
     >
       {/* soft drifting circles for beach-glass texture */}
       <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
@@ -33,7 +34,7 @@ export default function Hero() {
           </motion.p>
           {/* One line at every width (on desktop it's sized to its column). The names are written out by hand
               (WrittenNames); its pen paths are traced for these exact names, so other names fall back to text. */}
-          <h1 className="font-script text-[length:min(3.8rem,calc((100vw-3rem)/7))] sm:text-[4.5rem] lg:text-[length:min(4.5rem,calc((min(100vw,72rem)-9rem)/14))] whitespace-nowrap leading-[1.1] mb-[clamp(0rem,0.75svh,0.5rem)] lg:mb-6">
+          <h1 className="font-script text-[length:min(3.8rem,calc((100vw-3rem)/7))] sm:text-[4.5rem] lg:text-[length:min(4.5rem,calc((min(100vw,72rem)-9rem)/14))] whitespace-nowrap leading-[1.1] mb-[clamp(0rem,0.75*var(--svh),0.5rem)] lg:mb-6">
             {`${couple.partnerOne} & ${couple.partnerTwo}` === WRITTEN_TEXT ? (
               <>
                 <span className="sr-only">{WRITTEN_TEXT}</span>
@@ -78,7 +79,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="record-stage flex-1 min-h-0 w-full mt-[clamp(0.5rem,2svh,1.25rem)] lg:mt-0 flex items-center justify-center"
+          className="record-stage flex-1 min-h-0 w-full mt-[clamp(0.5rem,2*var(--svh),1.25rem)] lg:mt-0 flex items-center justify-center"
         >
           <PlaylistRecord />
         </motion.div>
@@ -93,7 +94,7 @@ export default function Hero() {
         className="lg:hidden absolute z-[3] bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sea-800"
       >
         {/* short screens: just the arrow, the front wave is too shallow for the word */}
-        <span className="[@media(max-height:640px)]:sr-only">Details</span>
+        <span className="[.screen-max-640_&]:sr-only">Details</span>
         <svg className="scroll-hint" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4,3 L10,9 L16,3" />
         </svg>

@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
+import plugin from 'tailwindcss/plugin'
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -9,8 +10,7 @@ export default {
   darkMode: 'class',
   theme: {
     // xs (larger phones) has to come before sm so sm and up still win.
-    // short: phones with very little height (e.g. the original SE with Safari's bars showing)
-    screens: { xs: '400px', ...defaultTheme.screens, short: { raw: '(max-height: 520px) and (max-width: 767px)' } },
+    screens: { xs: '400px', ...defaultTheme.screens },
     extend: {
       // Colors come from CSS variables in index.css so dark mode can swap the whole palette at once
       colors: {
@@ -54,5 +54,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // short: phones with very little height (e.g. the original SE with Safari's bars showing); see src/screenHeight.js
+    plugin(({ addVariant }) => addVariant('short', '.screen-short &')),
+  ],
 }

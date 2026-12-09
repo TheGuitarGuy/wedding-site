@@ -43,14 +43,14 @@ function FAQItem({ item, isOpen, onToggle }) {
 
 function Header({ eyebrow, title }) {
   return (
-    <div className="text-center mb-[clamp(0.75rem,3svh,2rem)] md:mb-12">
+    <div className="text-center mb-[clamp(0.75rem,3*var(--svh),2rem)] md:mb-12">
       <p className="short:hidden text-[11px] font-bold tracking-[0.3em] uppercase mb-2 md:mb-3 text-sea-500">{eyebrow}</p>
       <h2 className="font-serif text-[length:min(1.65rem,calc((100vw-3rem)/11.5))] sm:text-4xl whitespace-nowrap sm:whitespace-normal text-sea-900">{title}</h2>
     </div>
   )
 }
 
-const SECTION = 'relative snap-start min-h-[calc(100svh-4rem)] flex flex-col justify-center py-[clamp(1rem,4svh,3rem)] md:py-28 bg-sea-50/60'
+const SECTION = 'relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-[clamp(1rem,4*var(--svh),3rem)] md:py-28 bg-sea-50/60'
 
 export default function FAQ() {
   // the open answer on each page (-1 for none); the first page starts with its first answer open

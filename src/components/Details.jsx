@@ -19,7 +19,7 @@ export default function Details() {
   return (
     <section
       id="details"
-      className="details-depths lg:hidden relative snap-start min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center gap-[clamp(1.5rem,6svh,3.5rem)] px-6 py-8 text-center"
+      className="details-depths lg:hidden relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col items-center justify-center gap-[clamp(1.5rem,6*var(--svh),3.5rem)] px-6 py-8 text-center"
     >
       <motion.div {...REVEAL}>
         <h2 className={LABEL}>When</h2>

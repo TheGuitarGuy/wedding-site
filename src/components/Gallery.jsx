@@ -43,15 +43,15 @@ export default function Gallery() {
   const step = (dir) => setOpenIndex(i => (i + dir + gallery.length) % gallery.length)
 
   return (
-    <section id="gallery" className="relative snap-start min-h-[calc(100svh-4rem)] flex flex-col justify-center py-[clamp(1rem,4svh,3rem)] md:py-28 bg-sea-50/60">
+    <section id="gallery" className="relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-[clamp(1rem,4*var(--svh),3rem)] md:py-28 bg-sea-50/60">
       <div className="w-full max-w-6xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-[clamp(1rem,3svh,2rem)] md:mb-12">
+        <div className="text-center mb-[clamp(1rem,3*var(--svh),2rem)] md:mb-12">
           <p className="short:hidden text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-500">Moments</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-sea-900">Our Gallery</h2>
         </div>
 
         {/* phones: 3x3 so all nine fit one screen, narrowed on short screens so the rows fit the height */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-[calc(100svh-12rem)] sm:max-w-none mx-auto">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-[calc(100*var(--svh)-12rem)] sm:max-w-none mx-auto">
           {gallery.map((item, i) => (
             <Tile key={i} item={item} index={i} onOpen={setOpenIndex} />
           ))}

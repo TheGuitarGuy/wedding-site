@@ -4,7 +4,7 @@ import Waves from './Waves'
 export default function Footer() {
   return (
     // phones: a closing screen of its own, so the last swipe never lands half on the FAQ
-    <footer className="relative snap-start md:snap-end min-h-[calc(100svh-4rem)] md:min-h-0 flex flex-col md:block">
+    <footer className="relative snap-start md:snap-end min-h-[calc(100*var(--svh)-4rem)] md:min-h-0 flex flex-col md:block">
       <Waves flip />
       <div className="flex-1 flex flex-col justify-center md:block bg-sea-100 pt-8 pb-12">
         <div className="w-full max-w-4xl mx-auto px-6 text-center">
