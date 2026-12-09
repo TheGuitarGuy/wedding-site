@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  // GitHub Pages serves the site at theguitarguy.github.io/wedding-site/
+  base: '/wedding-site/',
 })
