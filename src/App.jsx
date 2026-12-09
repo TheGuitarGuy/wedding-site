@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Details from './components/Details'
 import Gallery from './components/Gallery'
 import Registry from './components/Registry'
 import FAQ from './components/FAQ'
@@ -27,6 +28,7 @@ export default function App() {
       <main>
         {/* Hero mounts as the loader fades so its wave intro plays in view */}
         {loaded ? <Hero /> : <div className="min-h-[100svh] snap-start" />}
+        <Details />
         <Gallery />
         <Registry />
         <FAQ />

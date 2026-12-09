@@ -1,16 +1,55 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { playlistUrl } from '../data/content'
-import { soundCloudSrc, useSoundCloud, useNeedleDrop, NEEDLE_LEAD } from './musicPlayers'
+import { couple, playlistUrl } from '../data/content'
+import { soundCloudSrc, WIDGET_BUTTON, useSoundCloud, useNeedleDrop, NEEDLE_LEAD } from './musicPlayers'
+
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches
+
+// The SoundCloud widget that actually plays the set, always invisible. With a mouse it's parked off screen and
+// driven from the record. Phones block that (iOS pauses anything not started by a tap inside the frame), so on
+// touch screens its play button is stretched over the record and takes the tap itself while `armed`.
+// The iframe stays the same element throughout: moving it in the DOM would reload it and stop the music.
+function SoundCloudFrame({ iframeRef, touch, armed }) {
+  const boxRef = useRef(null)
+  const [scale, setScale] = useState(1)
+
+  useEffect(() => {
+    if (!touch) return
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / WIDGET_BUTTON.size))
+    observer.observe(boxRef.current)
+    return () => observer.disconnect()
+  }, [touch])
+
+  return (
+    <div
+      ref={boxRef}
+      className={touch
+        ? `absolute inset-0 z-40 rounded-full overflow-hidden opacity-0 ${armed ? '' : 'pointer-events-none'}`
+        : 'fixed top-0 -left-[9999px] opacity-0 pointer-events-none'}
+      aria-hidden={!armed}
+    >
+      <iframe
+        ref={iframeRef}
+        src={soundCloudSrc(playlistUrl)}
+        title="Wedding playlist player"
+        allow="autoplay; encrypted-media"
+        className="block w-[300px] h-[166px] max-w-none origin-top-left"
+        style={touch ? { transform: `scale(${scale}) translate(${-WIDGET_BUTTON.x}px, ${-WIDGET_BUTTON.y}px)` } : undefined}
+        tabIndex={-1}
+      />
+    </div>
+  )
+}
 
 export default function PlaylistRecord() {
+  const [touch] = useState(isTouch)
   const iframeRef = useRef(null)
   const music = useSoundCloud(iframeRef)
   const needle = useNeedleDrop()
   // the record spins and the tonearm drops on the tap itself, before the music comes in
   const [starting, setStarting] = useState(false)
   const startTimer = useRef(null)
-  const playing = music.playing
+  const { playing, title } = music
   const armDown = starting || playing
 
   useEffect(() => {
@@ -38,20 +77,12 @@ export default function PlaylistRecord() {
 
   return (
     <div className="flex flex-col items-center select-none">
-      {/* hidden SoundCloud widget that actually plays the set */}
-      <iframe
-        ref={iframeRef}
-        src={soundCloudSrc(playlistUrl)}
-        title="Wedding playlist player"
-        allow="autoplay; encrypted-media"
-        className="fixed top-0 -left-[9999px] w-[300px] h-[166px] opacity-0 pointer-events-none"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
       <div className="relative w-[var(--record)] h-[var(--record)] mx-auto">
+        {/* taps start the music through the frame; once it's playing they reach the record and pause it */}
+        <SoundCloudFrame iframeRef={iframeRef} touch={touch} armed={touch && !playing} />
 
-        {/* Handwritten note */}
-        <svg className="record-note absolute inset-0 z-30 pointer-events-none overflow-visible" viewBox="0 0 300 300" aria-hidden="true">
+        {/* Handwritten note (phones get it as the caption below instead) */}
+        <svg className="hidden lg:block absolute inset-0 z-30 pointer-events-none overflow-visible" viewBox="0 0 300 300" aria-hidden="true">
           <text x="-58" y="0" fill="rgba(41,107,132,0.85)" fontSize="18" fontFamily="'Bradley Hand','Segoe Print','Comic Sans MS',cursive" fontStyle="italic" transform="rotate(-6 -58 0)">
             Some of our favorite songs
           </text>
@@ -97,10 +128,10 @@ export default function PlaylistRecord() {
               <circle cx="150" cy="150" r="42" fill="url(#labelGradWed)" />
               <circle cx="150" cy="150" r="42" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="0.8" />
 
-              <text x="150" y="146" textAnchor="middle" dominantBaseline="middle" fontSize="8.5" fontFamily="'Cormorant Garamond', serif" fontWeight="600" letterSpacing="2.5" fill="#183f4f">
-                P1 &amp; P2
+              <text x="150" y="129" textAnchor="middle" dominantBaseline="middle" fontSize="8.5" fontFamily="'Cormorant Garamond', serif" fontWeight="600" letterSpacing="2.5" fill="#183f4f">
+                {couple.partnerOne[0]} &amp; {couple.partnerTwo[0]}
               </text>
-              <text x="150" y="158" textAnchor="middle" dominantBaseline="middle" fontSize="5.5" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="1.5" fill="rgba(24,63,79,0.55)">
+              <text x="150" y="174" textAnchor="middle" dominantBaseline="middle" fontSize="5.5" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="1.5" fill="rgba(24,63,79,0.55)">
                 THE COAST
               </text>
 
@@ -109,7 +140,7 @@ export default function PlaylistRecord() {
               <AnimatePresence>
                 {!armDown && (
                   <motion.g key="play-btn" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.7 }} transition={{ duration: 0.18 }} style={{ transformOrigin: '150px 150px' }}>
-                    <polygon points="145,142 145,158 160,150" fill="rgba(255,255,255,0.92)" />
+                    <polygon points="143,139 143,161 162,150" stroke="#fff" strokeWidth="2" strokeLinejoin="round" fill="#fff" />
                   </motion.g>
                 )}
               </AnimatePresence>
@@ -142,14 +173,23 @@ export default function PlaylistRecord() {
         </svg>
       </div>
 
-      <div className="mt-4 lg:mt-8 w-full text-center px-2 sm:px-3">
-        {/* invisible rather than removed while playing, so the button below doesn't jump */}
-        <div className={`short:hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-sea-600 transition-opacity ${playing ? 'opacity-0' : ''}`}>
-          Tap to Play
-        </div>
+      {/* phones: one handwritten line, which becomes the song that's playing */}
+      <div className="lg:hidden h-[var(--record-caption)] w-full flex items-end justify-center">
+        {playing && title ? (
+          <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="record-caption max-w-[80vw] truncate">
+            ♪ {title}
+          </a>
+        ) : (
+          <p className="record-caption">Tap for some of our favorite songs</p>
+        )}
       </div>
 
-      <div className="mt-3 flex justify-center">
+      {/* invisible rather than removed while playing, so the button below doesn't jump */}
+      <div className={`hidden lg:block mt-8 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-sea-600 transition-opacity ${playing ? 'opacity-0' : ''}`}>
+        Tap to Play
+      </div>
+
+      <div className="mt-3 hidden lg:flex justify-center">
         <a
           href={playlistUrl}
           target="_blank"

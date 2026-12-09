@@ -20,7 +20,7 @@ const SWELLS = [
 function Swell({ fill, top, drift, reverse }) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex flex-col" style={{ top }}>
-      <div className="h-7 sm:h-9 overflow-hidden shrink-0">
+      <div className="h-10 lg:h-9 overflow-hidden shrink-0">
         <svg
           viewBox="0 0 2880 120"
           preserveAspectRatio="none"
@@ -51,8 +51,8 @@ function Sailboat() {
 // Boats sail between swell bands, so the nearer swell laps over their hulls.
 // Negative delays start them part-way across so they're on screen right away.
 const BOATS = [
-  { band: 0, width: 'clamp(26px, 3vw, 38px)', duration: '95s', delay: '-40s', reverse: true, restX: '68vw' },
-  { band: 1, width: 'clamp(40px, 4.5vw, 58px)', duration: '70s', delay: '-18s', reverse: false, restX: '22vw' },
+  { band: 0, width: 'var(--boat-far)', duration: '95s', delay: '-40s', reverse: true, restX: '68vw' },
+  { band: 1, width: 'var(--boat-near)', duration: '70s', delay: '-18s', reverse: false, restX: '22vw' },
 ]
 
 function Boat({ top, width, duration, delay, reverse, restX }) {

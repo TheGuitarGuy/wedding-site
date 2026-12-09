@@ -9,7 +9,12 @@ import needleDropUrl from '../assets/needle-drop.mp3'
 
 const WIDGET_API = 'https://w.soundcloud.com/player/api.js'
 export const soundCloudSrc = (url) =>
-  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false&visual=false&show_artwork=false`
+  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false&visual=false&show_artwork=false&show_teaser=false`
+
+// Where the widget's own play button sits inside its frame (px, with the options above and a 300×166 frame).
+// Phones only let the music start from a tap inside SoundCloud's frame, so there the record is covered by
+// this button, invisible and scaled up to the record's size (see SoundCloudFrame in PlaylistRecord.jsx).
+export const WIDGET_BUTTON = { x: 8, y: 11, size: 43 }
 
 let soundCloudPromise
 function loadSoundCloudApi() {

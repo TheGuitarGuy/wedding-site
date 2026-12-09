@@ -119,6 +119,11 @@
     box-shadow: 0 20px 48px rgba(31, 79, 99, 0.18), 0 4px 12px rgba(31, 79, 99, 0.12);
   }
 
+  /* a faint moonlit rim so the vinyl doesn't vanish into the night sky */
+  .dark .record-shadow {
+    box-shadow: 0 0 0 1.5px rgba(169, 219, 234, 0.28), 0 0 44px rgba(111, 195, 220, 0.16);
+  }
+
   @keyframes vinylSpin {
     from { transform: translateZ(0) rotate(0deg); }
     to { transform: translateZ(0) rotate(360deg); }
@@ -229,43 +234,62 @@
   /* Hero ocean: rises to ~1/6 of the screen on load, then stays with rolling swells and sailboats (sand at night) */
   .hero-atmosphere {
     --ocean-height: max(16.7svh, 110px);
+    --boat-far: clamp(26px, 3vw, 38px);
+    --boat-near: clamp(40px, 4.5vw, 58px);
     --camp-width: min(94vw, 480px);
+    --camp-lift: 0.3; /* how far up the sand the campfire sits, as a share of --ocean-height */
   }
 
   /* Phones/tablets: the hero is exactly one screen, so the art scales with the screen height and
      --hero-art is the room kept clear for it (the ocean, or the campfire poking up out of it at night) */
   @media (max-width: 1023px) {
     .hero-atmosphere {
-      --ocean-height: clamp(64px, 14svh, 110px);
-      --camp-width: min(94vw, 480px, 42svh);
+      --ocean-height: clamp(96px, 25svh, 260px);
+      --boat-far: clamp(34px, 7svh, 64px);
+      --boat-near: clamp(54px, 11.5svh, 104px);
+      --camp-width: min(94vw, 600px, 52svh);
+      --camp-lift: 0.42; /* clear of the chat bubble */
       --hero-art: var(--ocean-height);
     }
     .dark .hero-atmosphere {
-      --hero-art: max(var(--ocean-height), calc(var(--ocean-height) * 0.3 + var(--camp-width) * 0.33));
+      --hero-art: max(var(--ocean-height), calc(var(--ocean-height) * var(--camp-lift) + var(--camp-width) * 0.33));
     }
   }
 
-  /* The record fills whatever height the hero has left on phones; the stage is a size container
-     so the record can measure it. The extra room is for the note above it and the controls below. */
-  .record-stage { --record: 190px; }
+  /* The record fills whatever the hero has left on phones; the stage is a size container so the record
+     can measure it. --record-caption is the line of handwriting underneath. */
+  .record-stage { --record: 300px; }
   @media (max-width: 1023px) {
-    .record-stage { container-type: size; }
+    .record-stage {
+      --record: 220px;
+      --record-caption: 2.25rem;
+      container-type: size;
+    }
     @supports (width: 1cqh) {
-      .record-stage { --record: min(250px, calc((100cqh - var(--record-controls)) / 1.1), calc(100cqw / 1.45)); }
-    }
-    /* too little room on the smallest phones: the note would be unreadable and run into the venue */
-    @container (max-height: 230px) {
-      .record-note { display: none; }
+      /* 1.1: room for the tonearm, which rests just past the record's edge */
+      .record-stage { --record: min(480px, calc(100cqh - var(--record-caption)), calc(100cqw / 1.1)); }
     }
   }
-  /* height of the text and buttons under the record (the "Tap to play" label is hidden on short screens) */
-  .record-stage { --record-controls: 4.25rem; }
-  @media (max-height: 520px) and (max-width: 767px) {
-    .record-stage { --record-controls: 3.25rem; }
+
+  .record-caption {
+    font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgb(var(--sea-700));
   }
-  @media (min-width: 1024px) {
-    .record-stage { --record: 300px; }
+
+  /* starts as the hero's front wave (or sand, at night) and fades into the next page */
+  .details-depths {
+    background: linear-gradient(180deg, rgb(var(--swell-3)) 0%, rgb(var(--swell-2)) 55%, rgb(var(--sea-50)) 100%);
   }
+
+  @keyframes scrollHint {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  .scroll-hint { animation: scrollHint 2s ease-in-out infinite; }
 
   @keyframes oceanRise {
     from { transform: translateY(100%); }
@@ -453,7 +477,7 @@
 
 
   @media (prefers-reduced-motion: reduce) {
-    .ocean, .ocean-drift, .ocean-sail, .ocean-rock { animation: none; }
+    .ocean, .ocean-drift, .ocean-sail, .ocean-rock, .scroll-hint { animation: none; }
     .night-star, .fire-flame, .fire-glow, .camp-mallow, .camp-sway, .camp-nestle, .camp-roast, .camp-breathe, .camp-thump { animation: none; }
     .fire-ember, .camp-heart, .shooting-star, .camp-steam, .camp-zzz { display: none; }
     .ocean-sail { transform: translateX(var(--rest-x)); }

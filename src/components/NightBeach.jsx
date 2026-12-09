@@ -295,7 +295,7 @@ export default function NightBeach() {
       <ShootingStars />
       {/* phones/tablets hang the moon beside the date instead (Hero.jsx), where it stays clear of the text at any height */}
       <div className="night-moon hidden lg:block absolute top-[92px] right-[8%] w-12 h-12 rounded-full" />
-      <div className="absolute left-1/2 -translate-x-1/2" style={{ width: 'var(--camp-width)', bottom: 'calc(var(--ocean-height) * 0.3)' }}>
+      <div className="absolute left-1/2 -translate-x-1/2" style={{ width: 'var(--camp-width)', bottom: 'calc(var(--ocean-height) * var(--camp-lift))' }}>
         <Campfire />
       </div>
     </div>

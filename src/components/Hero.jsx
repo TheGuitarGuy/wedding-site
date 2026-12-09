@@ -13,12 +13,12 @@ export default function Hero() {
   const ITEM = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }
 
   return (
-    // Below lg the hero is exactly one screen: text on top, the record fills what's left, and the
-    // bottom is kept clear for the ocean/campfire (--hero-art in index.css)
+    // Below lg the hero is exactly one screen and mostly picture: names and date, a big record, and the
+    // ocean/campfire (--hero-art in index.css). Everything else is one swipe down, in Details.jsx.
     <section
       id="home"
       className="relative snap-start h-[100svh] lg:h-auto lg:min-h-[100svh] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
-        pt-[calc(4rem+clamp(0.75rem,3.5svh,3rem))] pb-[calc(var(--hero-art)+clamp(0.5rem,2svh,1.5rem))] lg:pt-40 lg:pb-24"
+        pt-[calc(4rem+clamp(0.5rem,2.5svh,2rem))] pb-[calc(var(--hero-art)+0.5rem)] lg:pt-40 lg:pb-24"
     >
       {/* soft drifting circles for beach-glass texture */}
       <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
@@ -28,12 +28,12 @@ export default function Hero() {
 
       <div className="relative z-[2] max-w-6xl mx-auto px-6 md:px-8 w-full flex-1 min-h-0 flex flex-col lg:flex-none lg:grid lg:grid-cols-2 lg:gap-20 lg:items-center">
         <motion.div variants={CONTAINER} initial="hidden" animate="show" className="shrink-0 text-center lg:text-left">
-          <motion.p variants={ITEM} className="short:hidden text-[11px] font-bold tracking-[0.3em] uppercase mb-[clamp(0.25rem,1.5svh,1rem)] text-sea-500">
+          <motion.p variants={ITEM} className="hidden lg:block text-[11px] font-bold tracking-[0.3em] uppercase mb-4 text-sea-500">
             The marriage of
           </motion.p>
           {/* One line at every width (on desktop it's sized to its column). The names are written out by hand
               (WrittenNames); its pen paths are traced for these exact names, so other names fall back to text. */}
-          <h1 className="font-script text-[length:min(3.8rem,calc((100vw-3rem)/7))] sm:text-[4.5rem] lg:text-[length:min(4.5rem,calc((min(100vw,72rem)-9rem)/14))] whitespace-nowrap leading-[1.1] mb-[clamp(0.25rem,2svh,1.5rem)]">
+          <h1 className="font-script text-[length:min(3.8rem,calc((100vw-3rem)/7))] sm:text-[4.5rem] lg:text-[length:min(4.5rem,calc((min(100vw,72rem)-9rem)/14))] whitespace-nowrap leading-[1.1] mb-[clamp(0rem,0.75svh,0.5rem)] lg:mb-6">
             {`${couple.partnerOne} & ${couple.partnerTwo}` === WRITTEN_TEXT ? (
               <>
                 <span className="sr-only">{WRITTEN_TEXT}</span>
@@ -48,26 +48,24 @@ export default function Hero() {
             )}
           </h1>
           <div className="relative">
-            {/* night only, phones/tablets: the moon sits in the free space beside the date and venue */}
+            {/* night only, phones/tablets: the moon sits in the free space beside the date */}
             <div className="night-moon hidden dark:block lg:!hidden absolute right-2 top-[calc(50%-0.875rem)] sm:top-[calc(50%-1.25rem)] w-7 h-7 sm:w-10 sm:h-10 rounded-full" aria-hidden="true" />
             <motion.p variants={ITEM} className="text-lg sm:text-xl font-serif text-sea-800">
               {couple.date}
             </motion.p>
-            <motion.p variants={ITEM} className="text-base sm:text-lg font-serif text-sea-700 mb-1 lg:mb-2">
+            <motion.p variants={ITEM} className="hidden lg:block text-lg font-serif text-sea-700 mb-2">
               {couple.time}
             </motion.p>
-            <motion.p variants={ITEM} className="text-sm uppercase tracking-[0.15em] text-sea-500">
-              <span className="block sm:inline">{couple.venue}</span>
-              <span className="hidden sm:inline"> · </span>
-              <span className="block sm:inline">{couple.location}</span>
+            <motion.p variants={ITEM} className="hidden lg:block text-sm uppercase tracking-[0.15em] text-sea-500">
+              {couple.venue} · {couple.location}
             </motion.p>
           </div>
           {chat.enabled && (
-            <motion.div variants={ITEM} className="mt-[clamp(0.5rem,2svh,1.5rem)]">
+            <motion.div variants={ITEM} className="hidden lg:block mt-6">
               <button
                 type="button"
                 onClick={openChat}
-                className="inline-flex items-center gap-2 rounded-full border border-sea-300 px-4 py-2 short:py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-sea-700 transition-colors hover:border-sea-500 hover:bg-sea-50 dark:hover:bg-sea-100"
+                className="inline-flex items-center gap-2 rounded-full border border-sea-300 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sea-700 transition-colors hover:border-sea-500 hover:bg-sea-50 dark:hover:bg-sea-100"
               >
                 <ChatIcon size={14} />
                 Have a question? Ask us
@@ -80,7 +78,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="record-stage flex-1 min-h-0 w-full mt-[clamp(0.75rem,3svh,2rem)] lg:mt-0 flex items-center justify-center"
+          className="record-stage flex-1 min-h-0 w-full mt-[clamp(0.5rem,2svh,1.25rem)] lg:mt-0 flex items-center justify-center"
         >
           <PlaylistRecord />
         </motion.div>
@@ -89,6 +87,17 @@ export default function Hero() {
       <Ocean />
       {/* after the ocean so the campfire sits on top of the night sand */}
       <NightBeach />
+
+      <a
+        href="#details"
+        className="lg:hidden absolute z-[3] bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sea-800"
+      >
+        {/* short screens: just the arrow, the front wave is too shallow for the word */}
+        <span className="[@media(max-height:640px)]:sr-only">Details</span>
+        <svg className="scroll-hint" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4,3 L10,9 L16,3" />
+        </svg>
+      </a>
     </section>
   )
 }
