@@ -19,17 +19,17 @@ export default function Registry() {
   const Card = live ? motion.a : motion.div
 
   return (
-    <section id="registry" className="relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-[clamp(1rem,4*var(--svh),3rem)] md:py-28">
+    <section id="registry" className="relative md:min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-16 md:py-28">
       <div className="w-full max-w-5xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-[clamp(1rem,3*var(--svh),2rem)] md:mb-12">
-          <p className="short:hidden text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-500">With Gratitude</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-sea-900 mb-2 sm:mb-4 short:mb-0">Registry</h2>
-          <p className="short:hidden max-md:[.screen-max-600_&]:hidden text-sm sm:text-base leading-snug sm:leading-normal text-sea-700/75 max-w-lg mx-auto font-light">
+        <div className="text-center mb-8 md:mb-12">
+          <p className="text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-500">With Gratitude</p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-sea-900 mb-2 sm:mb-4">Registry</h2>
+          <p className="text-sm sm:text-base leading-snug sm:leading-normal text-sea-700/75 max-w-lg mx-auto font-light">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.
           </p>
         </div>
 
-        {/* phones: compact rows so all three fit one screen; cards from sm up */}
+        {/* phones: compact rows; cards from sm up */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-5">
           {registry.highlights.map((r, i) => (
             <Card
@@ -39,7 +39,7 @@ export default function Registry() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`group flex flex-row sm:flex-col items-center gap-3 sm:gap-0 text-left sm:text-center px-3.5 py-3 short:py-2.5 sm:p-8 rounded-2xl border border-sea-100 bg-sand-50 transition-all duration-300 ${live ? 'hover:border-sea-300 hover:shadow-[0_20px_48px_rgba(31,79,99,0.08)]' : ''}`}
+              className={`group flex flex-row sm:flex-col items-center gap-3 sm:gap-0 text-left sm:text-center px-3.5 py-3 sm:p-8 rounded-2xl border border-sea-100 bg-sand-50 transition-all duration-300 ${live ? 'hover:border-sea-300 hover:shadow-[0_20px_48px_rgba(31,79,99,0.08)]' : ''}`}
             >
               <div className={`shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center sm:mb-4 bg-sea-50 text-sea-600 transition-colors ${live ? 'group-hover:bg-sea-100' : ''}`}>
                 <GiftIcon />
@@ -63,7 +63,7 @@ export default function Registry() {
         </div>
 
         {live && (
-          <div className="mt-[clamp(1rem,3*var(--svh),2rem)] md:mt-10 text-center">
+          <div className="mt-8 md:mt-10 text-center">
             <a
               href={registry.url}
               target="_blank"

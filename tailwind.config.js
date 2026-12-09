@@ -1,5 +1,4 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
-import plugin from 'tailwindcss/plugin'
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -54,8 +53,5 @@ export default {
       },
     },
   },
-  plugins: [
-    // short: phones with very little height (e.g. the original SE with Safari's bars showing); see src/screenHeight.js
-    plugin(({ addVariant }) => addVariant('short', '.screen-short &')),
-  ],
+  plugins: [],
 }

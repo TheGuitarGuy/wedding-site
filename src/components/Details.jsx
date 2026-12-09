@@ -12,14 +12,14 @@ const LABEL = 'text-[11px] font-bold uppercase tracking-[0.3em] text-sea-700'
 const BUTTON = 'flex items-center justify-center gap-2 min-h-[3rem] rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em]'
 
 // Phones/tablets only: the when and where that desktop shows beside the record. It picks up in the hero's
-// nearest wave (sand at night), so swiping down feels like sinking under the water.
+// nearest wave (sand at night), so scrolling down feels like sinking under the water.
 export default function Details() {
   const [weekday, ...rest] = couple.date.split(', ')
 
   return (
     <section
       id="details"
-      className="details-depths lg:hidden relative snap-start min-h-[calc(100*var(--svh)-4rem)] flex flex-col items-center justify-center gap-[clamp(1.5rem,6*var(--svh),3.5rem)] px-6 py-8 text-center"
+      className="details-depths lg:hidden relative flex flex-col items-center gap-12 px-6 py-16 text-center"
     >
       <motion.div {...REVEAL}>
         <h2 className={LABEL}>When</h2>

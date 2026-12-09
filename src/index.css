@@ -64,10 +64,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
-    /* Each section is a "page" that snaps into place below the fixed nav.
-       On phones every page is sized to fit exactly one screen (svh), so a swipe never lands mid-page. */
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 4rem; /* links to a section stop below the fixed nav */
   }
 
   body {
@@ -280,7 +277,7 @@
     color: rgb(var(--sea-700));
   }
 
-  /* starts as the hero's front wave (or sand, at night) and fades into the next page */
+  /* starts as the hero's front wave (or sand, at night) and fades into the next section */
   .details-depths {
     background: linear-gradient(180deg, rgb(var(--swell-3)) 0%, rgb(var(--swell-2)) 55%, rgb(var(--sea-50)) 100%);
   }

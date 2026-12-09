@@ -14,11 +14,11 @@ export default function Hero() {
 
   return (
     // Below lg the hero is exactly one screen and mostly picture: names and date, a big record, and the
-    // ocean/campfire (--hero-art in index.css). Everything else is one swipe down, in Details.jsx.
+    // ocean/campfire (--hero-art in index.css). Everything else is just below, in Details.jsx.
     // A phone on its side is too short for all that, so there it gets a minimum height and scrolls.
     <section
       id="home"
-      className="relative snap-start h-[calc(100*var(--svh))] max-lg:landscape:min-h-[32rem] lg:h-auto lg:min-h-[calc(100*var(--svh))] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
+      className="relative h-[calc(100*var(--svh))] max-lg:landscape:min-h-[32rem] lg:h-auto lg:min-h-[calc(100*var(--svh))] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
         pt-[calc(4rem+clamp(0.5rem,2.5*var(--svh),2rem))] pb-[calc(var(--hero-art)+0.5rem)] lg:pt-40 lg:pb-24"
     >
       {/* soft drifting circles for beach-glass texture */}

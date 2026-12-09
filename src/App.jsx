@@ -16,7 +16,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false)
   const [rsvpOpen, setRsvpOpen] = useState(false)
   const finishLoading = useCallback(() => {
-    // always land on the home page, not wherever snapping or scroll restoration put us
+    // always land on the home page, not wherever scroll restoration put us
     window.scrollTo({ top: 0, behavior: 'instant' })
     setLoaded(true)
   }, [])
@@ -27,7 +27,7 @@ export default function App() {
       <Nav onRsvp={() => setRsvpOpen(true)} />
       <main>
         {/* Hero mounts as the loader fades so its wave intro plays in view */}
-        {loaded ? <Hero /> : <div className="min-h-[calc(100*var(--svh))] snap-start" />}
+        {loaded ? <Hero /> : <div className="min-h-[calc(100*var(--svh))]" />}
         <Details />
         <Gallery />
         <Registry />
