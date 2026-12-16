@@ -1,10 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { couple, registry, faqs, rsvp, chat } from '../data/content'
+import { Bird, ChatShore, LAP_SECONDS } from './ChatSanderling'
+
+// Sent with the details, so changes here go live with the site (no need to redeploy the Apps Script)
+const HOW_TO_ANSWER = `How to answer:
+- Answer the exact question first, in plain words, then stop. One or two short sentences is usually enough.
+- Include only details that help with this question. Don't add related facts just because they are listed here.
+- Read each question in light of the conversation so far, and don't repeat what you already said.
+- Keep tips as tips. A suggestion, example or recommendation below is not a requirement, and advice for some guests (like those thinking about heels) is not advice for everyone.
+- The dress code is a range, and anything within it is fine. When a guest asks whether a certain outfit or shoe works, use ordinary common sense about the whole outfit and give one clear, honest read in your own words:
+  - In the range (sundresses, floral or linen outfits, a blazer with nice pants, a suit, clean dressy flats): say yes, it fits.
+  - Dressier than the range (tuxes, ball gowns): more than they need, but they're welcome to wear it.
+  - Borderline (dark jeans with a blazer, a Hawaiian shirt with slacks, clean simple sneakers): probably fine if the rest of the outfit is dressed up.
+  - More casual than the range (everyday jeans, gym clothes, shorts and a T-shirt): a bit too casual, with one suggestion that suits what they asked about.
+  Never call an outfit banned or required, and don't recite the dress code back.
+- Bring up heels, flats or grass only when the question is about shoes. For "what should I wear?", give the dress code and nothing about shoes.
+- For anything else that isn't covered, say you're not sure and that they can ask the couple.
+- Don't open with a greeting, and don't close by offering more help.`
 
 // Everything the bot is allowed to answer from; the Apps Script wraps it with the rules (chat.gs)
 function weddingInfo() {
   return [
+    `Your name is ${chat.name}. Talk like a warm, down-to-earth person helping out ${couple.partnerOne} & ${couple.partnerTwo}, and refer to them by name. Never mention being a bird, and no beach or animal jokes.`,
+    HOW_TO_ANSWER,
     `Couple: ${couple.partnerOne} & ${couple.partnerTwo}`,
     `Date: ${couple.date}`,
     `Time: ${couple.time}`,
@@ -60,6 +79,26 @@ function Bubble({ role, children }) {
   )
 }
 
+// A reply that comes out word by word while the bird talks
+function Spoken({ text, onWord, onDone }) {
+  const words = text.split(/(?<=\s)/)
+  const [said, setSaid] = useState(1)
+
+  useEffect(() => {
+    onWord()
+    const t = setTimeout(() => (said < words.length ? setSaid(said + 1) : onDone()), 55)
+    return () => clearTimeout(t)
+  }, [said])
+
+  return (
+    <>
+      {/* screen readers get the whole reply at once */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{words.slice(0, said).join('')}</span>
+    </>
+  )
+}
+
 const BOTTOM = 'bottom-[max(1rem,env(safe-area-inset-bottom))]'
 
 export default function Chat() {
@@ -68,6 +107,9 @@ export default function Chat() {
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(null)
+  const [talking, setTalking] = useState(false) // the newest reply is still being said
+  const [greeting, setGreeting] = useState(null) // 'arriving', then 'hello', as the window opens
+  const reduceMotion = useReducedMotion()
   const listRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -81,6 +123,27 @@ export default function Chat() {
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
   }, [messages, sending, error, open])
+
+  // each time the window opens, a wave washes in and out, then the bird flaps hello
+  useEffect(() => {
+    if (!open) {
+      setGreeting(null)
+      setTalking(false)
+      return
+    }
+    const lap = reduceMotion ? 0 : LAP_SECONDS * 1000
+    setGreeting(reduceMotion ? 'hello' : 'arriving')
+    const timers = [setTimeout(() => setGreeting('hello'), lap), setTimeout(() => setGreeting(null), lap + 1400)]
+    return () => timers.forEach(clearTimeout)
+  }, [open])
+
+  // follow along as a reply is said, unless the guest has scrolled up to read something
+  const followReply = () => {
+    const list = listRef.current
+    if (list && list.scrollHeight - list.scrollTop - list.clientHeight < 80) list.scrollTop = list.scrollHeight
+  }
+
+  const mood = sending ? 'thinking' : talking ? 'talking' : error ? 'sad' : input.trim() ? 'listening' : greeting || 'idle'
 
   useEffect(() => {
     if (!open) return
@@ -100,10 +163,13 @@ export default function Chat() {
     setMessages(asked)
     setInput('')
     setError(null)
+    setTalking(false)
+    setGreeting(null)
     setSending(true)
     try {
       const reply = await ask(asked)
       setMessages((m) => [...m, { role: 'assistant', content: reply }])
+      setTalking(!reduceMotion)
     } catch (err) {
       console.error(err)
       // put the question back so it can be sent again
@@ -121,7 +187,7 @@ export default function Chat() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="Ask a question"
+            aria-label={`Ask ${chat.name} a question`}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -129,18 +195,23 @@ export default function Chat() {
             // sits above the button: phones get nearly the full width, larger screens a small card
             className="fixed z-[90] right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] w-[calc(100vw-2rem)] sm:w-[22rem] h-[min(32rem,calc(100svh-9rem))] flex flex-col overflow-hidden rounded-3xl bg-sand-50 border border-sea-100 shadow-[0_20px_60px_rgba(15,40,50,0.3)] origin-bottom-right"
           >
-            <div className="shrink-0 px-5 pt-4 pb-3 border-b border-sea-100">
-              <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-sea-500">Questions?</p>
-              <p className="mt-0.5 font-serif text-lg text-sea-900">Ask about the wedding</p>
+            <div className="relative shrink-0 h-[6.5rem] px-5 pt-4 border-b border-sea-100 bg-gradient-to-b from-sea-100 to-sea-50">
+              <ChatShore mood={mood} />
+              <p className="relative text-[11px] font-bold tracking-[0.3em] uppercase text-sea-500">Questions?</p>
+              <p className="relative mt-0.5 font-serif text-xl text-sea-900">Ask {chat.name}</p>
             </div>
 
             <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-3" aria-live="polite">
               <Bubble role="assistant">
-                Hi! Ask me anything about {couple.partnerOne} &amp; {couple.partnerTwo}’s wedding: the date, the venue, the registry…
+                Hi, I’m {chat.name} the sanderling! Ask me anything about {couple.partnerOne} &amp; {couple.partnerTwo}’s wedding: the date, the venue, the registry…
               </Bubble>
               {messages.map((m, i) => (
                 <Bubble key={i} role={m.role}>
-                  {m.content}
+                  {talking && i === messages.length - 1 ? (
+                    <Spoken text={m.content} onWord={followReply} onDone={() => setTalking(false)} />
+                  ) : (
+                    m.content
+                  )}
                 </Bubble>
               ))}
               {sending && (
@@ -212,11 +283,13 @@ export default function Chat() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Close questions' : 'Ask a question'}
+        aria-label={open ? 'Close questions' : `Ask ${chat.name} a question`}
         aria-expanded={open}
-        className={`fixed z-[90] right-4 ${BOTTOM} w-14 h-14 flex items-center justify-center rounded-full bg-sea-600 text-sand-50 shadow-[0_10px_30px_rgba(15,40,50,0.35)] transition-colors hover:bg-sea-700`}
+        className={`fixed z-[90] right-4 ${BOTTOM} w-14 h-14 flex items-center justify-center overflow-hidden rounded-full shadow-[0_10px_30px_rgba(15,40,50,0.35)] transition-colors ${
+          open ? 'bg-sea-600 text-sand-50 hover:bg-sea-700' : 'bg-[#a3dceb] text-[#34444c] ring-2 ring-inset ring-white hover:bg-[#cdedf6]'
+        }`}
       >
-        {open ? <span className="text-3xl leading-none" aria-hidden="true">&times;</span> : <ChatIcon />}
+        {open ? <span className="text-3xl leading-none" aria-hidden="true">&times;</span> : <Bird viewBox="-3 4 62 62" className="w-full h-full" />}
       </button>
     </>
   )

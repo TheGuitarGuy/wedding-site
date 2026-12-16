@@ -64,36 +64,40 @@ export const registry = {
 
 export const faqs = [
   {
-    q: 'Lorem ipsum dolor sit amet?',
-    a: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+    q: 'When do I need to RSVP by?',
+    a: 'Please RSVP by April 1, 2027, using the RSVP button at the top of this page. The hard deadline is April 15.',
   },
   {
-    q: 'Sed ut perspiciatis unde omnis?',
-    a: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.',
+    q: 'Can I bring a plus-one or my kids?',
+    a: 'Only the people named on your invitation are invited.',
   },
   {
-    q: 'Nemo enim ipsam voluptatem?',
-    a: 'Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.',
+    q: 'What should I wear?',
+    a: 'Dressy casual to semi-formal, with a garden party or beachy feel. We’ll be outdoors and almost entirely on grass, so go for block heels or flats, or skip heels altogether. Bring a jacket too, since Ben Lomond can cool off in the evening.',
   },
   {
-    q: 'Neque porro quisquam est?',
-    a: 'Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+    q: 'Where do I go, and is there parking?',
+    a: 'The ceremony and reception are both at Highlands House in Ben Lomond. Parking is limited, so please carpool if you can and arrive a little early. Cell signal can depend on your carrier, so download directions ahead of time just in case.',
   },
   {
-    q: 'Ut enim ad minima veniam?',
-    a: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
+    q: 'What’s for dinner?',
+    a: 'A buffet of pizzas and salads, with both vegetarian and meat options, plus dessert. If you have any allergies or dietary restrictions, list them on your RSVP so we can plan for them.',
   },
   {
-    q: 'Quis autem vel eum iure?',
-    a: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
+    q: 'Will there be alcohol?',
+    a: 'No, it’s a dry wedding. There will be sodas, teas, lemonade and water, so get freaky with it. Please don’t bring your own: any alcohol brought onto the property will be confiscated.',
   },
   {
-    q: 'At vero eos et accusamus?',
-    a: 'Et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias.',
+    q: 'Can I take photos?',
+    a: 'Our ceremony is unplugged, so please keep phones and cameras put away until it’s over. At the reception, snap away!',
   },
   {
-    q: 'Nam libero tempore?',
-    a: 'Cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.',
+    q: 'Is the venue accessible?',
+    a: 'Yes, it’s accessible for guests with mobility needs, and there are restrooms, shade and enough seats for everyone.',
+  },
+  {
+    q: 'Is there anything I should leave at home?',
+    a: 'Pets, please, along with cigarettes and vapes: there’s no smoking or vaping at the venue. You won’t need cash either, since everything is covered.',
   },
 ]
 
@@ -104,12 +108,13 @@ export const rsvp = {
 }
 
 
-// The chat bubble answers guests' questions with AI, using everything above plus `notes`
+// A sanderling in the chat bubble answers guests' questions with AI, using everything above plus `notes`
 // (setup steps are at the top of google-apps-script/chat.gs; it uses the same web app URL as RSVPs).
 // Turn `enabled` on once the script is set up. Put anything guests might ask that isn't on the site
 // in `notes`: parking, hotels, dress code, kids, the day's schedule…
 export const chat = {
   enabled: true,
+  name: 'Sandy', // the sanderling who answers
   // Example questions shown as tappable pills in the chat; each one should be answered below or above
   suggestions: [
     'What’s the dress code?',
@@ -135,7 +140,8 @@ INVITATIONS, RSVP AND GIFTS
 
 WHAT TO WEAR AND BRING
 - Dress code: dressy casual to semi-formal, with a garden party / beachy feel.
-- It's outdoors, almost all on grass. Block heels or flats are recommended, or skip heels entirely.
+- It's outdoors, almost all on grass.
+- Shoe tip, only for guests thinking about wearing heels: thin heels sink into grass, so block heels or flats are easier. This is not part of the dress code.
 - Bring a jacket just in case; Ben Lomond can cool off in the evening.
 - No need to bring cash. Everything is covered.
 

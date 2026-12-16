@@ -474,6 +474,79 @@
   .camp-mallow { animation: mallowToast 4s ease-in-out infinite; }
 
 
+  /* ── The sanderling in the chat (ChatSanderling.jsx); pivots are in its drawing's units ── */
+  .bird { overflow: visible; }
+  .bird-body, .bird-head, .bird-wing, .bird-leg, .bird-eye, .bird-beak--lower { transform-box: view-box; }
+  .bird-body { transform-origin: 54px 66px; transition: transform 0.35s ease; animation: birdBreathe 3.2s ease-in-out infinite; }
+  .bird-head { transform-origin: 38px 36px; transition: transform 0.35s ease; animation: birdLook 7s ease-in-out infinite; }
+  .bird-wing { transform-origin: 47px 43px; }
+  .bird-eye { transform-origin: 25.5px 27.5px; animation: birdBlink 4.3s linear infinite; }
+  .bird-beak--lower { transform-origin: 19px 32px; }
+  .bird-leg--near { transform-origin: 50px 65px; }
+  .bird-leg--far { transform-origin: 59px 64px; }
+  .bird-brow { opacity: 0; transition: opacity 0.3s ease; }
+
+  @keyframes birdBreathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.01, 1.03); }
+  }
+  @keyframes birdLook {
+    0%, 55%, 100% { transform: rotate(0deg); }
+    62%, 78% { transform: rotate(9deg); }
+    84%, 92% { transform: rotate(-5deg); }
+  }
+  @keyframes birdBlink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+  }
+  @keyframes birdStep {
+    from { transform: rotate(32deg); }
+    to { transform: rotate(-32deg); }
+  }
+  @keyframes birdScurry {
+    from { transform: rotate(-5deg) translateY(0); }
+    to { transform: rotate(-5deg) translateY(-2px); }
+  }
+  @keyframes birdChirp {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-20deg); }
+  }
+  @keyframes birdNod {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(6deg); }
+    65% { transform: rotate(-4deg); }
+  }
+  @keyframes birdPonder {
+    0%, 100% { transform: rotate(4deg); }
+    50% { transform: rotate(13deg); }
+  }
+  @keyframes birdFlap {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-58deg); }
+  }
+  @keyframes birdHop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .bird--hello .bird-wing { animation: birdFlap 0.16s ease-in-out infinite alternate; }
+  .bird--hello .bird-body { animation: birdHop 0.4s ease-in-out infinite; }
+  .bird--listening .bird-body { animation: none; transform: rotate(-5deg); }
+  .bird--listening .bird-head { animation: none; transform: rotate(12deg); }
+  .bird--arriving .bird-body { animation: birdScurry 0.11s ease-in-out infinite alternate; }
+  .bird--arriving .bird-head { animation: none; }
+  .bird--arriving .bird-leg { animation: birdStep 0.11s ease-in-out infinite alternate; }
+  .bird--arriving .bird-leg--far { animation-direction: alternate-reverse; }
+  .bird--thinking .bird-head { animation: birdPonder 2.4s ease-in-out infinite; }
+  .bird--talking .bird-beak--lower { animation: birdChirp 0.13s ease-in-out infinite alternate; }
+  .bird--talking .bird-head { animation: birdNod 0.9s ease-in-out infinite; }
+  .bird--sad .bird-head { animation: none; transform: rotate(-14deg) translateY(3px); }
+  .bird--sad .bird-brow { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bird * { animation: none !important; transition: none !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ocean, .ocean-drift, .ocean-sail, .ocean-rock, .scroll-hint { animation: none; }
     .night-star, .fire-flame, .fire-glow, .camp-mallow, .camp-sway, .camp-nestle, .camp-roast, .camp-breathe, .camp-thump { animation: none; }

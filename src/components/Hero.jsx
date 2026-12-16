@@ -69,7 +69,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 rounded-full border border-sea-300 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sea-700 transition-colors hover:border-sea-500 hover:bg-sea-50 dark:hover:bg-sea-100"
               >
                 <ChatIcon size={14} />
-                Have a question? Ask us
+                Have a question? Ask {chat.name}
               </button>
             </motion.div>
           )}
