@@ -24,11 +24,9 @@ Almost everything lives in **`src/data/content.js`**:
 
 ### Adding real photos
 
-1. Drop image files into `src/images/`.
-2. In `src/components/Gallery.jsx`, import them at the top (e.g. `import photo1 from '../images/photo1.jpg'`).
-3. In `content.js`, set `src: photo1` on the matching `gallery` entry (instead of `null`).
-
-Until photos are added, each tile shows a placeholder "Add Photo" tile so it's obvious what's left to fill in.
+1. Drop image files into `src/assets/gallery/`.
+2. In `src/data/content.js`, import them at the top (e.g. `import photo1 from '../assets/gallery/photo1.jpg'`).
+3. In `content.js`, add a `{ src: photo1, alt: '…' }` line to `gallery`.
 
 ### Registry links
 

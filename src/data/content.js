@@ -3,7 +3,6 @@
 import montereyDippinDots from '../assets/gallery/monterey-dippin-dots.jpg'
 import beachDunes from '../assets/gallery/beach-dunes.jpg'
 import morroBay from '../assets/gallery/morro-bay.jpg'
-import lunchSelfie from '../assets/gallery/lunch-selfie.jpg'
 
 export const couple = {
   partnerOne: 'Ava',
@@ -29,15 +28,10 @@ export const gallery = [
   { src: montereyDippinDots, alt: 'Ava and Kennion sharing Dippin’ Dots by the water in Monterey' },
   { src: beachDunes, alt: 'Ava and Kennion in sweaters in front of the sand dunes' },
   { src: morroBay, alt: 'Ava and Kennion on the harbor walk with Morro Rock behind them' },
-  { src: lunchSelfie, alt: 'Ava and Kennion laughing over lunch' },
-  { src: null, alt: 'Add a photo' },
-  { src: null, alt: 'Add a photo' },
-  { src: null, alt: 'Add a photo' },
-  { src: null, alt: 'Add a photo' },
-  { src: null, alt: 'Add a photo' },
 ]
-// To add a real photo: put it in src/assets/gallery, import it at the top of this file
-// (e.g. `import photo1 from '../assets/gallery/photo1.jpg'`) and set `src: photo1` above.
+// To add a photo: put it in src/assets/gallery, import it at the top of this file
+// (e.g. `import photo1 from '../assets/gallery/photo1.jpg'`) and add a { src: photo1, alt: '…' } line above.
+// lunch-selfie.jpg is in that folder too, just not shown for now.
 
 // Zola universal registry: one link covers gifts from any store plus cash and honeymoon funds.
 // Paste your registry link into `url` once it's set up (Zola → Registry → Share), e.g.
