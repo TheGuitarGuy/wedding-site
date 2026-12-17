@@ -109,6 +109,7 @@ export default function Chat() {
   const [error, setError] = useState(null)
   const [talking, setTalking] = useState(false) // the newest reply is still being said
   const [greeting, setGreeting] = useState(null) // 'arriving', then 'hello', as the window opens
+  const [pastHero, setPastHero] = useState(false)
   const reduceMotion = useReducedMotion()
   const listRef = useRef(null)
   const inputRef = useRef(null)
@@ -117,6 +118,14 @@ export default function Chat() {
     const onOpen = () => setOpen(true)
     window.addEventListener(OPEN_EVENT, onOpen)
     return () => window.removeEventListener(OPEN_EVENT, onOpen)
+  }, [])
+
+  // phones: the hero has its own Ask button, so the floating one waits until the hero is mostly scrolled away
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.6)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // keep the newest message in view
@@ -193,7 +202,7 @@ export default function Chat() {
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             // sits above the button: phones get nearly the full width, larger screens a small card
-            className="fixed z-[90] right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] w-[calc(100vw-2rem)] sm:w-[22rem] h-[min(32rem,calc(100svh-9rem))] flex flex-col overflow-hidden rounded-3xl bg-sand-50 border border-sea-100 shadow-[0_20px_60px_rgba(15,40,50,0.3)] origin-bottom-right"
+            className="fixed z-[90] right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] w-[calc(100vw-2rem)] sm:w-[22rem] h-[min(32rem,calc(100svh-9rem))] flex flex-col overflow-hidden rounded-3xl bg-sand-50 border border-sea-100 shadow-[0_20px_60px_rgba(15,40,50,0.3)] origin-bottom-right"
           >
             <div className="relative shrink-0 h-[6.5rem] px-5 pt-4 border-b border-sea-100 bg-gradient-to-b from-sea-100 to-sea-50">
               <ChatShore mood={mood} />
@@ -285,7 +294,9 @@ export default function Chat() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close questions' : `Ask ${chat.name} a question`}
         aria-expanded={open}
-        className={`fixed z-[90] right-4 ${BOTTOM} w-14 h-14 flex items-center justify-center overflow-hidden rounded-full shadow-[0_10px_30px_rgba(15,40,50,0.35)] transition-colors ${
+        className={`fixed z-[90] right-4 ${BOTTOM} w-11 h-11 lg:w-14 lg:h-14 flex items-center justify-center overflow-hidden rounded-full shadow-[0_4px_14px_rgba(15,40,50,0.22)] lg:shadow-[0_10px_30px_rgba(15,40,50,0.35)] transition-all duration-300 ${
+          open || pastHero ? '' : 'max-lg:invisible max-lg:opacity-0 max-lg:scale-75'
+        } ${
           open ? 'bg-sea-600 text-sand-50 hover:bg-sea-700' : 'bg-[#a3dceb] text-[#34444c] ring-2 ring-inset ring-white hover:bg-[#cdedf6]'
         }`}
       >

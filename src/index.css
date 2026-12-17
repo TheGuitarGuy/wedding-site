@@ -112,6 +112,25 @@
     background-clip: text;
   }
 
+  /* Parisienne only comes in one thin weight; a hairline outline in the same color makes it sturdier */
+  .script-bold { -webkit-text-stroke: 0.018em currentColor; }
+
+  /* Phones/tablets: the names are one solid deep color, since the gradient's pale end is hard to read small */
+  @media (max-width: 1023px) {
+    .gradient-sea-text {
+      background: none;
+      color: rgb(var(--sea-800));
+      -webkit-text-fill-color: currentColor;
+      -webkit-text-stroke: 0.018em currentColor;
+    }
+    .written-ink {
+      fill: rgb(var(--sea-800));
+      stroke: rgb(var(--sea-800));
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+    }
+  }
+
   .record-shadow {
     border-radius: 9999px;
     box-shadow: 0 20px 48px rgba(31, 79, 99, 0.18), 0 4px 12px rgba(31, 79, 99, 0.12);
@@ -232,6 +251,8 @@
   /* Hero ocean: rises to ~1/6 of the screen on load, then stays with rolling swells and sailboats (sand at night) */
   .hero-atmosphere {
     --ocean-height: max(16.7 * var(--svh), 110px);
+    --swell-2-top: 32%;
+    --swell-3-top: 64%;
     --boat-far: clamp(26px, 3vw, 38px);
     --boat-near: clamp(40px, 4.5vw, 58px);
     --camp-width: min(94vw, 480px);
@@ -242,11 +263,14 @@
      --hero-art is the room kept clear for it (the ocean, or the campfire poking up out of it at night) */
   @media (max-width: 1023px) {
     .hero-atmosphere {
-      --ocean-height: clamp(96px, 25 * var(--svh), 260px);
-      --boat-far: clamp(34px, 7 * var(--svh), 64px);
-      --boat-near: clamp(54px, 11.5 * var(--svh), 104px);
-      --camp-width: min(94vw, 600px, 52 * var(--svh));
-      --camp-lift: 0.42; /* clear of the chat bubble */
+      --ocean-height: clamp(104px, 19 * var(--svh), 220px);
+      /* the front swell is deep enough to hold the scroll arrow, so the boats sail above it */
+      --swell-2-top: 20%;
+      --swell-3-top: 44%;
+      --boat-far: clamp(22px, 4 * var(--svh), 44px);
+      --boat-near: clamp(32px, 6 * var(--svh), 68px);
+      --camp-width: min(88vw, 560px, 44 * var(--svh));
+      --camp-lift: 0.4; /* clear of the scroll arrow */
       --hero-art: var(--ocean-height);
     }
     .dark .hero-atmosphere {
@@ -254,32 +278,25 @@
     }
   }
 
-  /* The record fills whatever the hero has left on phones; the stage is a size container so the record
-     can measure it. --record-caption is the line of handwriting underneath. */
+  /* On phones the record takes at most ~60% of the width, less if the hero is short on room; the stage is a size container so the record
+     can measure it. --record-caption is the line underneath. */
   .record-stage { --record: 300px; }
   @media (max-width: 1023px) {
     .record-stage {
       --record: 220px;
-      --record-caption: 2.25rem;
+      --record-caption: 2rem;
       container-type: size;
     }
     @supports (width: 1cqh) {
-      /* 1.1: room for the tonearm, which rests just past the record's edge */
-      .record-stage { --record: min(480px, calc(100cqh - var(--record-caption)), calc(100cqw / 1.1)); }
+      .record-stage { --record: min(420px, calc(100cqh - var(--record-caption)), 64cqw); }
     }
   }
 
-  .record-caption {
-    font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.5;
-    color: rgb(var(--sea-700));
-  }
-
-  /* starts as the hero's front wave (or sand, at night) and fades into the next section */
-  .details-depths {
-    background: linear-gradient(180deg, rgb(var(--swell-3)) 0%, rgb(var(--swell-2)) 55%, rgb(var(--sea-50)) 100%);
+  /* phones/tablets: the hero's front wave (or sand, at night) washes out into the top of the gallery */
+  @media (max-width: 1023px) {
+    .gallery-shore {
+      background-image: linear-gradient(180deg, rgb(var(--swell-3)) 0, rgb(var(--swell-3) / 0) 11rem);
+    }
   }
 
   @keyframes scrollHint {

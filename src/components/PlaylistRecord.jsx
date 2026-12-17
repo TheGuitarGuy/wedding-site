@@ -81,7 +81,7 @@ export default function PlaylistRecord() {
         {/* taps start the music through the frame; once it's playing they reach the record and pause it */}
         <SoundCloudFrame iframeRef={iframeRef} touch={touch} armed={touch && !playing} />
 
-        {/* Handwritten note (phones get it as the caption below instead) */}
+        {/* Handwritten note (desktop only; phones just get the caption below) */}
         <svg className="hidden lg:block absolute inset-0 z-30 pointer-events-none overflow-visible" viewBox="0 0 300 300" aria-hidden="true">
           <text x="-58" y="0" fill="rgba(41,107,132,0.85)" fontSize="18" fontFamily="'Bradley Hand','Segoe Print','Comic Sans MS',cursive" fontStyle="italic" transform="rotate(-6 -58 0)">
             Some of our favorite songs
@@ -128,11 +128,8 @@ export default function PlaylistRecord() {
               <circle cx="150" cy="150" r="42" fill="url(#labelGradWed)" />
               <circle cx="150" cy="150" r="42" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="0.8" />
 
-              <text x="150" y="129" textAnchor="middle" dominantBaseline="middle" fontSize="8.5" fontFamily="'Cormorant Garamond', serif" fontWeight="600" letterSpacing="2.5" fill="#183f4f">
+              <text x="150" y="126" textAnchor="middle" dominantBaseline="middle" className="text-[13px] lg:text-[8.5px]" fontFamily="'Cormorant Garamond', serif" fontWeight="700" letterSpacing="1.5" fill="#183f4f">
                 {couple.partnerOne[0]} &amp; {couple.partnerTwo[0]}
-              </text>
-              <text x="150" y="174" textAnchor="middle" dominantBaseline="middle" fontSize="5.5" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="1.5" fill="rgba(24,63,79,0.55)">
-                THE COAST
               </text>
 
               <circle cx="150" cy="150" r="4.5" fill="#0e1a1f" />
@@ -173,14 +170,14 @@ export default function PlaylistRecord() {
         </svg>
       </div>
 
-      {/* phones: one handwritten line, which becomes the song that's playing */}
+      {/* phones: one line, which becomes the song that's playing */}
       <div className="lg:hidden h-[var(--record-caption)] w-full flex items-end justify-center">
         {playing && title ? (
-          <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="record-caption max-w-[80vw] truncate">
+          <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="max-w-[80vw] truncate text-[13px] font-medium text-sea-700">
             ♪ {title}
           </a>
         ) : (
-          <p className="record-caption">Tap for some of our favorite songs</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sea-700">Tap to play</p>
         )}
       </div>
 

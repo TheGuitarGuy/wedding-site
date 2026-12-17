@@ -8,14 +8,14 @@ function FAQItem({ item, isOpen, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 py-3 md:py-5 text-left"
+        className="w-full flex items-center justify-between gap-6 py-4 md:py-5 text-left"
         aria-expanded={isOpen}
       >
         <span className="font-serif text-lg sm:text-xl text-sea-900 leading-snug">{item.q}</span>
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          className="flex-shrink-0 text-2xl leading-none text-sea-500"
+          className="flex-shrink-0 w-6 text-center text-2xl leading-none text-sea-500"
         >
           +
         </motion.span>
@@ -29,7 +29,7 @@ function FAQItem({ item, isOpen, onToggle }) {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="pb-3 md:pb-5 text-[0.95rem] md:text-base text-sea-700/80 font-light leading-relaxed max-w-2xl">{item.a}</p>
+            <p className="pb-4 md:pb-5 text-[0.95rem] md:text-base text-sea-700/80 font-light leading-relaxed max-w-2xl">{item.a}</p>
           </motion.div>
         )}
       </AnimatePresence>

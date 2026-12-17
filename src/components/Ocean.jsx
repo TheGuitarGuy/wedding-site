@@ -13,8 +13,8 @@ const tiledCrest = (() => {
 // nearer water is darker and moves faster. In dark mode the bands become still sand dunes.
 const SWELLS = [
   { fill: 'rgb(var(--swell-1))', top: '0%', drift: '38s', reverse: false },
-  { fill: 'rgb(var(--swell-2))', top: '32%', drift: '26s', reverse: true },
-  { fill: 'rgb(var(--swell-3))', top: '64%', drift: '18s', reverse: false },
+  { fill: 'rgb(var(--swell-2))', top: 'var(--swell-2-top)', drift: '26s', reverse: true },
+  { fill: 'rgb(var(--swell-3))', top: 'var(--swell-3-top)', drift: '18s', reverse: false },
 ]
 
 function Swell({ fill, top, drift, reverse }) {

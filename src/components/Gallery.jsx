@@ -43,10 +43,10 @@ export default function Gallery() {
   const step = (dir) => setOpenIndex(i => (i + dir + gallery.length) % gallery.length)
 
   return (
-    <section id="gallery" className="relative md:min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center py-16 md:py-28 bg-sea-50/60">
+    <section id="gallery" className="relative md:min-h-[calc(100*var(--svh)-4rem)] flex flex-col justify-center pt-24 pb-16 md:py-28 bg-sea-50/60 gallery-shore">
       <div className="w-full max-w-6xl mx-auto px-6 md:px-8">
         <div className="text-center mb-8 md:mb-12">
-          <p className="text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-500">Moments</p>
+          <p className="text-[11px] font-bold tracking-[0.3em] uppercase mb-3 text-sea-700 lg:text-sea-500">Moments</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-sea-900">Our Gallery</h2>
         </div>
 

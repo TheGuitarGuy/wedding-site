@@ -13,12 +13,12 @@ export default function Hero() {
   const ITEM = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }
 
   return (
-    // Below lg the hero is exactly one screen and mostly picture: names and date, a big record, and the
-    // ocean/campfire (--hero-art in index.css). Everything else is just below, in Details.jsx.
+    // Below lg the hero is exactly one screen: names, when and where, then a record sized to the room that's
+    // left, and the ocean/campfire (--hero-art in index.css).
     // A phone on its side is too short for all that, so there it gets a minimum height and scrolls.
     <section
       id="home"
-      className="relative h-[calc(100*var(--svh))] max-lg:landscape:min-h-[32rem] lg:h-auto lg:min-h-[calc(100*var(--svh))] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
+      className="relative h-[calc(100*var(--svh))] max-lg:landscape:min-h-[36rem] lg:h-auto lg:min-h-[calc(100*var(--svh))] flex flex-col lg:justify-center overflow-hidden hero-atmosphere
         pt-[calc(4rem+clamp(0.5rem,2.5*var(--svh),2rem))] pb-[calc(var(--hero-art)+0.5rem)] lg:pt-40 lg:pb-24"
     >
       {/* soft drifting circles for beach-glass texture */}
@@ -29,7 +29,7 @@ export default function Hero() {
 
       <div className="relative z-[2] max-w-6xl mx-auto px-6 md:px-8 w-full flex-1 min-h-0 flex flex-col lg:flex-none lg:grid lg:grid-cols-2 lg:gap-20 lg:items-center">
         <motion.div variants={CONTAINER} initial="hidden" animate="show" className="shrink-0 text-center lg:text-left">
-          <motion.p variants={ITEM} className="hidden lg:block text-[11px] font-bold tracking-[0.3em] uppercase mb-4 text-sea-500">
+          <motion.p variants={ITEM} className="text-[10px] lg:text-[11px] font-bold tracking-[0.3em] uppercase mb-[clamp(0.25rem,1*var(--svh),0.75rem)] lg:mb-4 text-sea-700 lg:text-sea-500">
             The marriage of
           </motion.p>
           {/* One line at every width (on desktop it's sized to its column). The names are written out by hand
@@ -50,23 +50,23 @@ export default function Hero() {
           </h1>
           <div className="relative">
             {/* night only, phones/tablets: the moon sits in the free space beside the date */}
-            <div className="night-moon hidden dark:block lg:!hidden absolute right-2 top-[calc(50%-0.875rem)] sm:top-[calc(50%-1.25rem)] w-7 h-7 sm:w-10 sm:h-10 rounded-full" aria-hidden="true" />
+            <div className="night-moon hidden dark:block lg:!hidden absolute right-2 top-1 w-7 h-7 sm:w-10 sm:h-10 rounded-full" aria-hidden="true" />
             <motion.p variants={ITEM} className="text-lg sm:text-xl font-serif text-sea-800">
               {couple.date}
             </motion.p>
-            <motion.p variants={ITEM} className="hidden lg:block text-lg font-serif text-sea-700 mb-2">
+            <motion.p variants={ITEM} className="text-lg leading-tight lg:leading-7 font-serif text-sea-800 lg:text-sea-700 mb-1.5 lg:mb-2">
               {couple.time}
             </motion.p>
-            <motion.p variants={ITEM} className="hidden lg:block text-sm uppercase tracking-[0.15em] text-sea-500">
+            <motion.p variants={ITEM} className="text-[length:min(0.75rem,calc((100vw-3rem)/26))] sm:text-sm font-medium lg:font-normal whitespace-nowrap uppercase tracking-[0.12em] lg:tracking-[0.15em] text-sea-700 lg:text-sea-500">
               {couple.venue} · {couple.location}
             </motion.p>
           </div>
           {chat.enabled && (
-            <motion.div variants={ITEM} className="hidden lg:block mt-6">
+            <motion.div variants={ITEM} className="mt-[clamp(0.5rem,1.75*var(--svh),1.25rem)] lg:mt-6">
               <button
                 type="button"
                 onClick={openChat}
-                className="inline-flex items-center gap-2 rounded-full border border-sea-300 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sea-700 transition-colors hover:border-sea-500 hover:bg-sea-50 dark:hover:bg-sea-100"
+                className="inline-flex items-center gap-2 rounded-full border border-sea-300 px-4 py-2 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.14em] lg:tracking-[0.18em] text-sea-700 transition-colors hover:border-sea-500 hover:bg-sea-50 dark:hover:bg-sea-100"
               >
                 <ChatIcon size={14} />
                 Have a question? Ask {chat.name}
@@ -90,11 +90,10 @@ export default function Hero() {
       <NightBeach />
 
       <a
-        href="#details"
-        className="lg:hidden absolute z-[3] bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sea-800"
+        href="#gallery"
+        aria-label="Scroll to the gallery"
+        className="lg:hidden absolute z-[3] bottom-2 left-1/2 -translate-x-1/2 px-6 py-4 text-sea-800"
       >
-        {/* short screens: just the arrow, the front wave is too shallow for the word */}
-        <span className="[.screen-max-640_&]:sr-only">Details</span>
         <svg className="scroll-hint" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4,3 L10,9 L16,3" />
         </svg>

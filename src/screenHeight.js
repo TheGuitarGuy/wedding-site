@@ -2,7 +2,6 @@
 // sized from the screen would grow and shrink mid-scroll. On touch screens we settle on one height while the
 // page loads and keep it, until the phone is turned.
 //   --svh            1% of that height (index.css falls back to the real 1svh, which is what desktop uses)
-//   .screen-max-640  set on <html> when that height is at most 640px, in place of a max-height media query
 const SETTLE_MS = 1000 // how long the height may keep changing after the phone is turned
 
 function measure() {
@@ -24,7 +23,6 @@ export default function initScreenHeight() {
   const apply = () => {
     const height = measure()
     if (touch) root.style.setProperty('--svh', `${height / 100}px`)
-    root.classList.toggle('screen-max-640', height <= 640)
   }
 
   apply()

@@ -5,7 +5,7 @@ import { OUTLINE, STROKES, VIEWBOX } from './writtenNamesData'
 const START = 0.35 // seconds after the hero appears
 const PEN_SPEED = 800 // units per second (the name is ~690 units wide)
 const PEN_LIFT = 0.08 // pause between strokes
-const PEN_WIDTH = 11 // wide enough to cover the thickest downstrokes
+const PEN_WIDTH = 13 // wide enough to cover the thickest downstrokes
 
 // Each stroke starts when the previous one finishes, so it reads as one hand writing continuously
 const TIMINGS = (() => {
@@ -31,7 +31,7 @@ export default function WrittenNames({ className = '' }) {
   return (
     <svg viewBox={VIEWBOX} className={`h-[0.9em] w-auto overflow-visible ${className}`} aria-hidden="true">
       <defs>
-        {/* the same sea-blue gradient as the rest of the heading text, following light/dark mode */}
+        {/* the sea-blue gradient of the heading text; phones use one solid color instead (.written-ink) */}
         <linearGradient id={`${id}-ink`} gradientUnits="userSpaceOnUse" x1="0" y1="-74" x2="688" y2="11">
           <stop offset="0%" style={{ stopColor: 'rgb(var(--sea-700))' }} />
           <stop offset="45%" style={{ stopColor: 'rgb(var(--sea-500))' }} />
@@ -58,7 +58,7 @@ export default function WrittenNames({ className = '' }) {
           </mask>
         )}
       </defs>
-      <path d={OUTLINE} fill={`url(#${id}-ink)`} mask={showAll ? undefined : `url(#${id}-pen)`} />
+      <path className="written-ink" d={OUTLINE} fill={`url(#${id}-ink)`} mask={showAll ? undefined : `url(#${id}-pen)`} />
     </svg>
   )
 }

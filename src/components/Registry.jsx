@@ -63,12 +63,12 @@ export default function Registry() {
         </div>
 
         {live && (
-          <div className="mt-8 md:mt-10 text-center">
+          <div className="mt-2.5 sm:mt-8 md:mt-10 text-center">
             <a
               href={registry.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-7 py-3 rounded-full bg-sea-600 text-sand-50 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-sea-700"
+              className="block sm:inline-block px-7 py-4 sm:py-3 rounded-2xl sm:rounded-full bg-sea-600 text-sand-50 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-sea-700"
             >
               Shop our {registry.provider} registry
             </a>
