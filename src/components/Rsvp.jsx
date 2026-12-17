@@ -21,7 +21,6 @@ const EMPTY = {
   zip: '',
   email: '',
   phone: '',
-  website: '', // honeypot: hidden from people, so only bots fill it in
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -78,7 +77,6 @@ function toRow(form) {
     ].join('\n'),
     email: form.email.trim(),
     phone: form.phone.trim(),
-    website: form.website,
   }
 }
 
@@ -185,7 +183,7 @@ export default function Rsvp({ open, onClose }) {
   // move focus to the first field of each step
   useEffect(() => {
     if (!open) return
-    const t = setTimeout(() => panelRef.current?.querySelector('input:not([name="website"]), textarea, button[aria-pressed]')?.focus({ preventScroll: true }), 260)
+    const t = setTimeout(() => panelRef.current?.querySelector('input, textarea, button[aria-pressed]')?.focus({ preventScroll: true }), 260)
     return () => clearTimeout(t)
   }, [open, step, status])
 
@@ -384,16 +382,6 @@ export default function Rsvp({ open, onClose }) {
               </div>
             ) : (
               <form onSubmit={next} className="flex-1 min-h-0 flex flex-col" noValidate>
-                <input
-                  type="text"
-                  name="website"
-                  value={form.website}
-                  onChange={(e) => set({ website: e.target.value })}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="absolute -left-[9999px] w-px h-px opacity-0"
-                />
                 <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 pt-7 pb-4">
                   <AnimatePresence mode="wait" initial={false} custom={dir}>
                     <motion.div
